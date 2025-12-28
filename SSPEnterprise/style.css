@@ -1,0 +1,484 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  line-height: 1.6;
+}
+
+/* HEADER */
+header {
+  background: #222;
+  color: white;
+}
+
+.container {
+  width: 90%;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 0;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+}
+
+nav ul li {
+  margin-left: 20px;
+}
+
+nav ul li a {
+  color: white;
+  text-decoration: none;
+}
+
+.menu-icon {
+  display: none;
+  font-size: 28px;
+  cursor: pointer;
+}
+
+#menu-toggle {
+  display: none;
+}
+
+.hero {
+  position: relative;
+  height: 80vh;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  color: #fff;
+}
+
+.hero-video {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  z-index: 1;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  filter: brightness(0.5); /* Darken for readability */
+}
+
+.particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 2;
+  pointer-events: none; /* Clicks pass through */
+}
+
+.hero-content {
+  position: relative;
+  z-index: 3;
+}
+
+
+.btn {
+  background: orange;
+  padding: 10px 20px;
+  display: inline-block;
+  margin-top: 15px;
+  text-decoration: none;
+  color: black;
+}
+
+/* SECTIONS */
+section {
+  padding: 50px 20px;
+  text-align: center;
+}
+
+/* STATS */
+.stats {
+  display: flex;
+  justify-content: space-around;
+  background: #fe9123;
+}
+
+/* FOOTER */
+footer {
+  background: #222;
+  color: white;
+  text-align: center;
+  padding: 10px;
+}
+
+/* MOBILE VIEW */
+@media (max-width: 768px) {
+
+  .menu-icon {
+    display: block;
+  }
+
+  nav {
+    display: none;
+    width: 100%;
+  }
+
+  nav ul {
+    flex-direction: column;
+    background: #222;
+  }
+
+  nav ul li {
+    margin: 10px 0;
+    text-align: center;
+  }
+
+  #menu-toggle:checked + .menu-icon + nav {
+    display: block;
+  }
+
+  .stats {
+    flex-direction: column;
+    gap: 20px;
+  }
+}
+/* WHATSAPP FLOATING BUTTON */
+.whatsapp-float {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  bottom: 20px;
+  right: 20px;
+  background-color: #25d366;
+  border-radius: 50%;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+.whatsapp-float img { width: 32px; height: 32px; }
+.whatsapp-float:hover { transform: scale(1.1); transition: 0.3s; }
+
+/* CALL FLOATING BUTTON */
+.call-float {
+  position: fixed;
+  width: 60px;
+  height: 60px;
+  bottom: 90px; /* sits above WhatsApp */
+  right: 20px;
+  background-color: #0a66c2;
+  color: white;
+  font-size: 26px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.3);
+  z-index: 1000;
+}
+.call-float:hover { transform: scale(1.1); transition: 0.3s; }
+/* POPUP OVERLAY */
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 2000;
+}
+
+/* POPUP BOX */
+.popup-box {
+  background: white;
+  padding: 30px;
+  width: 90%;
+  max-width: 350px;
+  text-align: center;
+  border-radius: 10px;
+  position: relative;
+  animation: popupFade 0.5s ease;
+}
+
+/* CLOSE BUTTON */
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+/* BUTTONS */
+.popup-call,
+.popup-whatsapp {
+  display: block;
+  margin: 15px 0;
+  padding: 12px;
+  text-decoration: none;
+  color: white;
+  font-weight: bold;
+  border-radius: 5px;
+}
+
+.popup-call {
+  background: #0a66c2;
+}
+
+.popup-whatsapp {
+  background: #25d366;
+}
+
+/* ANIMATION */
+@keyframes popupFade {
+  from {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+/* ABOUT US - LAST SECTION */
+.about-last {
+  background: #f9f9f9;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.about-last h2 {
+  margin-bottom: 15px;
+  color: #222;
+}
+
+.about-last p {
+  max-width: 800px;
+  margin: 10px auto;
+  font-size: 16px;
+  color: #444;
+}
+/* SERVICE BUTTON */
+.service-list {
+  display: flex;
+  flex-wrap: wrap;      /* Allows wrapping on smaller screens */
+  justify-content: center; /* Centers the services */
+  gap: 20px;            /* Space between each service */
+  margin-top: 30px;
+}
+
+.service-item {
+  flex: 1 1 250px;      /* Grow, shrink, minimum width 250px */
+  max-width: 300px;     /* Optional max width */
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  text-align: center;
+  background: #fff;     /* Optional for contrast */
+}
+
+/* CLOSE BUTTON */
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 15px;
+  font-size: 22px;
+  cursor: pointer;
+}
+.service-item {
+  height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 15px;
+  color: #fff;
+  border-radius: 12px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.service-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  border-radius: 12px;
+  pointer-events: none;   /* ✅ ALLOWS BUTTON CLICKS */
+}
+
+
+/* Content above overlay */
+.service-item h3,
+.service-item button {
+  position: relative;
+  z-index: 2;
+}
+
+/* ✅ Gravels background */
+.service-item.gravels {
+  background-image: url("images/gravels.png");
+}
+/* Common service card style */
+.service-item {
+  height: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 15px;
+  color: #fff;
+  border-radius: 12px;
+  background-size: cover;
+  background-position: center;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Dark overlay */
+.service-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 1;
+}
+
+/* Text & button above overlay */
+.service-item h3,
+.service-item button {
+  position: relative;
+  z-index: 2;
+}
+
+/* ✅ Soil background image */
+.service-item.soil {
+  background-image: url("images/soil.png");
+}
+/* Debris background image */
+.service-item.debris {
+  background-image: url("images/debris.png");
+}
+.services {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.service-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.service-item {
+  height: 220px;
+  border-radius: 12px;
+  background-size: cover;
+  background-position: center;
+  color: #fff;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  position: relative;
+}
+
+.service-item::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  border-radius: 12px;
+}
+
+.service-item h3,
+.service-item button {
+  position: relative;
+  z-index: 2;
+}
+
+.service-item button {
+  background: #ffc107;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* Background images */
+.soil { background-image: url("images/soil1.jpg"); }
+.gravels { background-image: url("images/gravel1.jpg"); }
+.debris { background-image: url("images/debris1.jpg"); }
+
+/* MODAL */
+.modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.7);
+  z-index: 999;
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: #fff;
+  padding: 20px;
+  width: 90%;
+  max-width: 900px;
+  border-radius: 10px;
+}
+
+.close {
+  font-size: 28px;
+  cursor: pointer;
+  float: right;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.gallery img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  border-radius: 8px;
+}
+/* MACHINERIES USING SAME SERVICE STYLE */
+.equipment .service-item {
+  height: 220px;
+}
+
+/* Equipment Background Images */
+.tractor {
+  background-image: url("images/tractor.png");
+}
+
+.tipper {
+  background-image: url("images/tipper.png");
+}
+
+.jcb {
+  background-image: url("images/jcb.png");
+}
+
