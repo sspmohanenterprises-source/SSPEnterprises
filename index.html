@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SSP Enterprise | Aggregate Transportation Services</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <h1 class="logo">SSP Enterprise</h1>
+
+    <!-- HAMBURGER -->
+    <input type="checkbox" id="menu-toggle">
+    <label for="menu-toggle" class="menu-icon">☰</label>
+
+    <nav>
+      <ul>
+        <li><a href="#home" onclick="closeMenu()">Home</a></li>
+        <li><a href="#about" onclick="closeMenu()">About</a></li>
+        <li><a href="#services" onclick="closeMenu()">Services</a></li>
+        <li><a href="#equipment" onclick="closeMenu()">Machineries & Equipments</a></li>
+
+        <!-- CONTACT POPUP BUTTON -->
+        <li>
+          <a href="javascript:void(0)"
+            onclick="openModal('contactPopup'); closeMenu();">
+            Contact
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+
+<!-- HERO with background video and particles -->
+<section id="home" class="hero">
+  <!-- Background Video -->
+  <video autoplay muted loop playsinline class="hero-video">
+    <source src="videos/hero.mp4" type="video/mp4">
+    Your browser does not support the video tag.
+  </video>
+
+  <!-- Particles Overlay -->
+  <canvas id="particlesCanvas" class="particles"></canvas>
+
+  <!-- Hero Text Content -->
+  <div class="hero-content">
+    <h2>SSP Enterprise – Reliable Aggregate Transport Services</h2>
+    <p>Transportation of soil, gravel, stone & construction debris </p>
+  </div>
+</section>
+
+
+
+<section id="about">
+  <h2>About SSP Enterprise</h2>
+  <p>
+    We provide efficient and reliable aggregate transportation services for
+    construction, infrastructure and commercial projects.
+  </p>
+</section>
+
+<section id="services" class="services">
+  <h2>Services</h2>
+
+  <div class="service-list">
+
+    <div class="service-item soil">
+      <h3>Soil Transportation</h3>
+      <p>Safe transport of excavated soil.</p>
+      <button onclick="openModal('soilModal')">View Images</button>
+    </div>
+
+    <div class="service-item gravels">
+      <h3>Gravel & Stone Supply</h3>
+      <p>Efficient gravel and stone delivery.</p>
+      <button onclick="openModal('gravelModal')">View Images</button>
+    </div>
+
+    <div class="service-item debris">
+      <h3>Debris Removal</h3>
+      <p>Construction waste removal.</p>
+      <button onclick="openModal('debrisModal')">View Images</button>
+    </div>
+
+  </div>
+</section>
+
+
+
+<section id="equipment" class="equipment services">
+
+  <h2>Machineries & Equipments</h2>
+
+  <div class="service-list">
+
+    <div class="service-item tractor">
+      <h3>Tractor</h3>
+    </div>
+
+    <div class="service-item tipper">
+      <h3>Tipper</h3>
+    </div>
+
+    <div class="service-item jcb">
+      <h3>JCB</h3>
+    </div>
+
+  </div>
+</section>
+
+
+
+<section class="stats">
+  <div><h3>10+</h3><p>Years Experience</p></div>
+  <div><h3>100+</h3><p>Projects</p></div>
+  <div><h3>24/7</h3><p>Support</p></div>
+</section>
+<!-- ABOUT US (LAST SECTION) -->
+<section id="about-us" class="about-last">
+  <h2>About SSP Enterprise</h2>
+  <p>
+    SSP Enterprise is a reliable aggregate transportation service provider
+    specializing in soil transportation, gravel & stone supply and construction
+    debris removal services for infrastructure and commercial
+    projects.
+  </p>
+
+  <p>
+    With over <strong>10+ years of experience</strong>, a well-maintained Machineries & Equipments,
+    and a skilled operations team, we ensure timely delivery, competitive pricing,
+    and 24/7 operational support.
+  </p>
+
+  <p><strong>📍 Service Area:</strong>Below 15km radius from Madanapalli</p>
+  <p><strong>📞 Phone:</strong> 7207150045</p>
+</section>
+
+
+<a href="https://wa.me/917207150045" class="whatsapp" target="_blank">💬</a>
+
+<footer>
+  <p>© 2025 SSP Enterprise</p>
+</footer>
+<!-- ================= SERVICE IMAGE MODALS ================= -->
+
+<!-- SOIL MODAL -->
+<div id="soilModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('soilModal')">&times;</span>
+    <h2>Soil Transportation</h2>
+    <div class="gallery">
+      <img src="images/soil1.png">
+      <img src="images/soil2.png">
+      <img src="images/soil3.png">
+      <img src="images/soil4.png">
+    </div>
+  </div>
+</div>
+
+<!-- GRAVEL MODAL -->
+<div id="gravelModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('gravelModal')">&times;</span>
+    <h2>Gravel & Stone Supply</h2>
+    <div class="gallery">
+      <img src="images/gravel1.png">
+      <img src="images/gravel2.png">
+      <img src="images/gravel3.png">
+    </div>
+  </div>
+</div>
+
+<!-- DEBRIS MODAL -->
+<div id="debrisModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal('debrisModal')">&times;</span>
+    <h2>Debris Removal</h2>
+    <div class="gallery">
+      <img src="images/debris1.png">
+      <img src="images/debris2.png">
+      <img src="images/debris3.png">
+    </div>
+  </div>
+</div>
+
+<a href="https://wa.me/917207150045?text=Hello%20SSP%20Enterprise%2C%20I%20am%20interested%20in%20your%20transportation%20services"
+  class="whatsapp-float"
+  target="_blank">
+  <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg"
+      alt="Chat on WhatsApp">
+</a>
+<a href="tel:+917207150045" class="call-float">
+  📞
+</a>
+<!-- CONTACT POPUP -->
+<div id="contactPopup" class="popup-overlay">
+  <div class="popup-box">
+    <span class="close-btn" onclick="closePopup()">×</span>
+
+    <h2>Contact SSP Enterprise</h2>
+    <p>Get in touch with us for quick service</p>
+
+    <a href="tel:+917207150045" class="popup-call">📞 Call Us</a>
+
+    <a href="https://wa.me/917207150045?text=Hello%20SSP%20Enterprise%2C%20I%20need%20transportation%20service"
+      class="popup-whatsapp"
+      target="_blank">
+      💬 WhatsApp Us
+    </a>
+  </div>
+</div>
+<script>
+  function closePopup() {
+    document.getElementById("contactPopup").style.display = "none";
+  }
+
+  // Auto open popup on page load
+  window.onload = function () {
+    setTimeout(function () {
+      document.getElementById("contactPopup").style.display = "flex";
+    }, 800); // opens after 0.8 seconds
+  };
+</script>
+
+<script>
+// Simple particle effect on hero
+const canvas = document.getElementById('particlesCanvas');
+const ctx = canvas.getContext('2d');
+let particlesArray;
+
+function initParticles() {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+  particlesArray = [];
+  const numberOfParticles = 80;
+  for (let i = 0; i < numberOfParticles; i++) {
+    particlesArray.push({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      size: Math.random() * 3 + 1,
+      speedX: Math.random() * 1 - 0.5,
+      speedY: Math.random() * 1 - 0.5
+    });
+  }
+}
+function animateParticles() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  particlesArray.forEach(p => {
+    ctx.beginPath();
+    ctx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,255,255,0.7)';
+    ctx.fill();
+    p.x += p.speedX;
+    p.y += p.speedY;
+
+    // Wrap around edges
+    if (p.x < 0) p.x = canvas.width;
+    if (p.x > canvas.width) p.x = 0;
+    if (p.y < 0) p.y = canvas.height;
+    if (p.y > canvas.height) p.y = 0;
+  });
+  requestAnimationFrame(animateParticles);
+}
+
+window.addEventListener('resize', initParticles);
+
+initParticles();
+animateParticles();
+</script>
+<script>
+function openModal(id) {
+  document.getElementById(id).style.display = "flex";
+}
+
+function closeModal(id) {
+  document.getElementById(id).style.display = "none";
+}
+
+/* Close mobile menu after click */
+function closeMenu() {
+  document.getElementById("menu-toggle").checked = false;
+}
+</script>
+<script>
+function openModal(id) {
+  document.getElementById(id).style.display = "flex";
+}
+
+function closeModal(id) {
+  document.getElementById(id).style.display = "none";
+}
+
+window.onclick = function (e) {
+  document.querySelectorAll(".modal").forEach(modal => {
+    if (e.target === modal) modal.style.display = "none";
+  });
+};
+</script>
+
+
+</body>
+</html>
